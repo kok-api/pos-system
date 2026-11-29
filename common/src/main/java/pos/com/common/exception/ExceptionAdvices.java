@@ -10,6 +10,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.validation.BindException;
 import org.springframework.validation.FieldError;
 import org.springframework.validation.method.ParameterValidationResult;
+import org.springframework.web.ErrorResponse;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -125,6 +126,11 @@ public class ExceptionAdvices {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<StructureRS> handleUnexpectedException(Exception ex) {
+        if (ex instanceof ErrorResponse error && error.getStatusCode().is4xxClientError()) {
+            return ResponseEntity.status(error.getStatusCode())
+                    .headers(error.getHeaders())
+                    .body(new StructureRS(error.getStatusCode(), error.getBody().getDetail()));
+        }
         log.error("Unhandled application exception", ex);
 
         return build(HttpStatus.INTERNAL_SERVER_ERROR, MessageConstant.INTERNAL_SERVER_ERROR, null);

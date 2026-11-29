@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: catalog-service
+
+  config:
+    import:
+      - "optional:file:deployment/infrastructure/.env[.properties]"
+      - "optional:file:../deployment/infrastructure/.env[.properties]"
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/${POSTGRES_DB:pos_db}}
+    username: ${DB_USERNAME:${POSTGRES_USER:kok}}
+    password: ${DB_PASSWORD:${POSTGRES_PASSWORD:kok@IT@345}}
+
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:validate}
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    table: flyway_catalog_history
+    baseline-on-migrate: true
+    baseline-version: 0
+
+  file-upload:
+    server-path: ${CATALOG_FILE_UPLOAD_SERVER_PATH:./uploads}
+    base-uri: ${CATALOG_FILE_UPLOAD_BASE_URI:http://localhost:${server.port}/api/v1/files}
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+  data:
+    redis:
+      url: ${CATALOG_REDIS_URL:redis://localhost:6379}
+      connect-timeout: 500ms
+      timeout: 500ms
+      repositories:
+        enabled: false
+
+server:
+  port: ${SERVER_PORT:8082}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  paths-to-match: /api/v1/**
+
+catalog:
+  cache:
+    enabled: ${CATALOG_CACHE_ENABLED:false}
+
+management:
+  health:
+    redis:
+      enabled: false

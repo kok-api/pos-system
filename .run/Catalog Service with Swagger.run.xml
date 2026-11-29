@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration name="Catalog Service with Swagger" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <module name="catelog-service" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="pos.com.catalogservice.CatalogServiceApplication" />
+    <envs>
+      <env name="CATALOG_SWAGGER_CHROME_PATH" value="C:/Program Files/Google/Chrome/Application/chrome.exe" />
+    </envs>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

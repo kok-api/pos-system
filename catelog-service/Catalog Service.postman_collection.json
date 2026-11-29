@@ -1,0 +1,1313 @@
+{
+  "info": {
+    "name": "POS Catalog API",
+    "schema": "https://schema.postman.com/json/collection/v2.1.0/collection.json",
+    "description": "Requests mirror the catalog-service controllers and DTOs. For a local workflow, create a category, create a supplier if needed, then create a product before working with options and promotions. Initial product options are optional and can be added after creation. Create responses save IDs to collection variables. Requests named Delete modify data. Select files in Body for uploads. Configure collection Authorization for your deployment if needed. API docs are generated at /v3/api-docs."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8082",
+      "type": "string"
+    },
+    {
+      "key": "categoryId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "supplierId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "productId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "optionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "promotionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "optionCode",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "fileMediaId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "fileName",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "List categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/categories?page=1&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "categories"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "One-based page number."
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "description": "Items per page, 1–100."
+                },
+                {
+                  "key": "query",
+                  "value": "Laptop",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create category (JSON)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    const data = pm.response.json().data;",
+                  "    pm.collectionVariables.set(\"categoryId\", String(data.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Laptops\",\n  \"nameKh\": \"កុំព្យូទ័រយួរដៃ\",\n  \"description\": \"Catalog example category\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/v1/categories"
+          }
+        },
+        {
+          "name": "Create category (multipart)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    const data = pm.response.json().data;",
+                  "    pm.collectionVariables.set(\"categoryId\", String(data.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Postman Laptops",
+                  "type": "text"
+                },
+                {
+                  "key": "nameKh",
+                  "value": "កុំព្យូទ័រយួរដៃ",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Catalog example category",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [],
+                  "disabled": true,
+                  "description": "Select a local JPG, PNG, GIF, or WEBP image."
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/v1/categories"
+          }
+        },
+        {
+          "name": "Get category",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/categories/{{categoryId}}"
+          }
+        },
+        {
+          "name": "Update category (JSON)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Laptops Updated\",\n  \"nameKh\": \"កុំព្យូទ័រយួរដៃថ្មី\",\n  \"description\": \"Catalog example category\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/v1/categories/{{categoryId}}"
+          }
+        },
+        {
+          "name": "Update category (multipart)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Postman Laptops Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "nameKh",
+                  "value": "កុំព្យូទ័រយួរដៃថ្មី",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Catalog example category",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [],
+                  "disabled": true,
+                  "description": "Select a local JPG, PNG, GIF, or WEBP image."
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/v1/categories/{{categoryId}}"
+          }
+        },
+        {
+          "name": "Delete category",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/categories/{{categoryId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Suppliers",
+      "item": [
+        {
+          "name": "List suppliers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/suppliers?page=1&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "suppliers"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "One-based page number."
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "description": "Items per page, 1–100."
+                },
+                {
+                  "key": "query",
+                  "value": "Supplier",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create supplier (JSON)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    const data = pm.response.json().data;",
+                  "    pm.collectionVariables.set(\"supplierId\", String(data.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Supplier\",\n  \"nameKh\": \"អ្នកផ្គត់ផ្គង់\",\n  \"contactName\": \"Catalog Demo\",\n  \"email\": \"supplier@example.com\",\n  \"phone\": \"012345678\",\n  \"address\": \"Phnom Penh\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/v1/suppliers"
+          }
+        },
+        {
+          "name": "Create supplier (multipart)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    const data = pm.response.json().data;",
+                  "    pm.collectionVariables.set(\"supplierId\", String(data.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Postman Supplier",
+                  "type": "text"
+                },
+                {
+                  "key": "nameKh",
+                  "value": "អ្នកផ្គត់ផ្គង់",
+                  "type": "text"
+                },
+                {
+                  "key": "contactName",
+                  "value": "Catalog Demo",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "supplier@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "012345678",
+                  "type": "text"
+                },
+                {
+                  "key": "address",
+                  "value": "Phnom Penh",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [],
+                  "disabled": true,
+                  "description": "Select a local JPG, PNG, GIF, or WEBP image."
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/v1/suppliers"
+          }
+        },
+        {
+          "name": "Get supplier",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/suppliers/{{supplierId}}"
+          }
+        },
+        {
+          "name": "Update supplier (JSON)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Supplier Updated\",\n  \"nameKh\": \"អ្នកផ្គត់ផ្គង់ថ្មី\",\n  \"contactName\": \"Catalog Demo\",\n  \"email\": \"supplier@example.com\",\n  \"phone\": \"012345678\",\n  \"address\": \"Phnom Penh\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/v1/suppliers/{{supplierId}}"
+          }
+        },
+        {
+          "name": "Update supplier (multipart)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Postman Supplier Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "nameKh",
+                  "value": "អ្នកផ្គត់ផ្គង់ថ្មី",
+                  "type": "text"
+                },
+                {
+                  "key": "contactName",
+                  "value": "Catalog Demo",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "supplier@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "012345678",
+                  "type": "text"
+                },
+                {
+                  "key": "address",
+                  "value": "Phnom Penh",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [],
+                  "disabled": true,
+                  "description": "Select a local JPG, PNG, GIF, or WEBP image."
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/v1/suppliers/{{supplierId}}"
+          }
+        },
+        {
+          "name": "Activate",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/suppliers/{{supplierId}}/activate"
+          }
+        },
+        {
+          "name": "Deactivate",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/suppliers/{{supplierId}}/deactivate"
+          }
+        },
+        {
+          "name": "Delete supplier",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/suppliers/{{supplierId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "description": "Set categoryId or create a category before creating a product. The example leaves the optional supplier unset.",
+      "item": [
+        {
+          "name": "List products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/products?page=1&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "One-based page number."
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "description": "Items per page, 1–100."
+                },
+                {
+                  "key": "categoryId",
+                  "value": "{{categoryId}}",
+                  "disabled": true
+                },
+                {
+                  "key": "supplierId",
+                  "value": "{{supplierId}}",
+                  "disabled": true
+                },
+                {
+                  "key": "searchTerm",
+                  "value": "Laptop",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create product (JSON)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    const data = pm.response.json().data;",
+                  "    pm.collectionVariables.set(\"productId\", String(data.id));",
+                  "    if (data.options && data.options.length > 0) {",
+                  "        pm.collectionVariables.set(\"optionId\", String(data.options[0].id));",
+                  "        pm.collectionVariables.set(\"optionCode\", data.options[0].productCode);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Laptop\",\n  \"nameKh\": \"កុំព្យូទ័រយួរដៃ\",\n  \"description\": \"Catalog example product\",\n  \"categoryId\": {{categoryId}},\n  \"options\": [\n    {\n      \"productCode\": \"CAT-{{$guid}}\",\n      \"unitPrice\": 499.99,\n      \"quantity\": 10,\n      \"unitType\": \"UNIT\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/v1/products"
+          }
+        },
+        {
+          "name": "Create product (multipart)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    const data = pm.response.json().data;",
+                  "    pm.collectionVariables.set(\"productId\", String(data.id));",
+                  "    if (data.options && data.options.length > 0) {",
+                  "        pm.collectionVariables.set(\"optionId\", String(data.options[0].id));",
+                  "        pm.collectionVariables.set(\"optionCode\", data.options[0].productCode);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Postman Laptop",
+                  "type": "text"
+                },
+                {
+                  "key": "nameKh",
+                  "value": "កុំព្យូទ័រយួរដៃ",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Catalog example product",
+                  "type": "text"
+                },
+                {
+                  "key": "categoryId",
+                  "value": "{{categoryId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "options",
+                  "value": "[{\"productCode\":\"CAT-{{$guid}}\",\"unitPrice\":499.99,\"quantity\":10,\"unitType\":\"UNIT\"}]",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [],
+                  "disabled": true,
+                  "description": "Select a local JPG, PNG, GIF, or WEBP image."
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/v1/products"
+          }
+        },
+        {
+          "name": "Get product",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}"
+          }
+        },
+        {
+          "name": "Update product (JSON)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Laptop Updated\",\n  \"nameKh\": \"កុំព្យូទ័រយួរដៃថ្មី\",\n  \"description\": \"Catalog example product\",\n  \"categoryId\": {{categoryId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}"
+          }
+        },
+        {
+          "name": "Update product (multipart)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Postman Laptop Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "nameKh",
+                  "value": "កុំព្យូទ័រយួរដៃថ្មី",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Catalog example product",
+                  "type": "text"
+                },
+                {
+                  "key": "categoryId",
+                  "value": "{{categoryId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [],
+                  "disabled": true,
+                  "description": "Select a local JPG, PNG, GIF, or WEBP image."
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}"
+          }
+        },
+        {
+          "name": "Activate",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}/activate"
+          }
+        },
+        {
+          "name": "Deactivate",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}/deactivate"
+          }
+        },
+        {
+          "name": "Delete product",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Product Options",
+      "item": [
+        {
+          "name": "List product options",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}/options"
+          }
+        },
+        {
+          "name": "Get product option",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}/options/{{optionId}}"
+          }
+        },
+        {
+          "name": "Add option (JSON)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    const data = pm.response.json().data;",
+                  "    pm.collectionVariables.set(\"optionId\", String(data.id));",
+                  "    pm.collectionVariables.set(\"optionCode\", data.productCode);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productCode\": \"CAT-{{$guid}}\",\n  \"unitPrice\": 499.99,\n  \"quantity\": 10,\n  \"unitType\": \"UNIT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}/options"
+          }
+        },
+        {
+          "name": "Add option (multipart)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    const data = pm.response.json().data;",
+                  "    pm.collectionVariables.set(\"optionId\", String(data.id));",
+                  "    pm.collectionVariables.set(\"optionCode\", data.productCode);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "productCode",
+                  "value": "CAT-{{$guid}}",
+                  "type": "text"
+                },
+                {
+                  "key": "unitPrice",
+                  "value": "499.99",
+                  "type": "text"
+                },
+                {
+                  "key": "quantity",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "key": "unitType",
+                  "value": "UNIT",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [],
+                  "disabled": true,
+                  "description": "Select a local JPG, PNG, GIF, or WEBP image."
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}/options"
+          }
+        },
+        {
+          "name": "Update option (JSON)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productCode\": \"{{optionCode}}\",\n  \"unitPrice\": 479.99,\n  \"quantity\": 10,\n  \"unitType\": \"UNIT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}/options/{{optionId}}"
+          }
+        },
+        {
+          "name": "Update option (multipart)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "productCode",
+                  "value": "{{optionCode}}",
+                  "type": "text"
+                },
+                {
+                  "key": "unitPrice",
+                  "value": "479.99",
+                  "type": "text"
+                },
+                {
+                  "key": "quantity",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "key": "unitType",
+                  "value": "UNIT",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [],
+                  "disabled": true,
+                  "description": "Select a local JPG, PNG, GIF, or WEBP image."
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}/options/{{optionId}}"
+          }
+        },
+        {
+          "name": "Delete product option",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}/options/{{optionId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Promotions",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const day = 24 * 60 * 60 * 1000;",
+              "pm.variables.set(\"promotionStart\", new Date(Date.now() - day).toISOString().slice(0, 19));",
+              "pm.variables.set(\"promotionEnd\", new Date(Date.now() + day).toISOString().slice(0, 19));"
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "name": "Create promotion",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    const data = pm.response.json().data;",
+                  "    pm.collectionVariables.set(\"promotionId\", String(data.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"discountAmount\": 10,\n  \"discountType\": \"PERCENTAGE\",\n  \"quantity\": 0,\n  \"startDate\": \"{{promotionStart}}\",\n  \"endDate\": \"{{promotionEnd}}\",\n  \"active\": true,\n  \"productOptionIds\": [\n    {{optionId}}\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/v1/promotions"
+          }
+        },
+        {
+          "name": "List active promotions for product",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/promotions/{{productId}}"
+          }
+        },
+        {
+          "name": "Update promotion",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"discountAmount\": 15,\n  \"discountType\": \"PERCENTAGE\",\n  \"quantity\": 0,\n  \"startDate\": \"{{promotionStart}}\",\n  \"endDate\": \"{{promotionEnd}}\",\n  \"active\": true,\n  \"productOptionIds\": [\n    {{optionId}}\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/v1/promotions/{{promotionId}}"
+          }
+        },
+        {
+          "name": "Delete promotion",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/promotions/{{promotionId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Files",
+      "item": [
+        {
+          "name": "Upload image",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Created\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    const data = pm.response.json().data;",
+                  "    pm.collectionVariables.set(\"fileMediaId\", String(data.id));",
+                  "    pm.collectionVariables.set(\"fileName\", data.fileName);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [],
+                  "description": "Select a local JPG, PNG, GIF, or WEBP image."
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/v1/files"
+          }
+        },
+        {
+          "name": "Download or preview image",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "image/*"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/files/{{fileName}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Documentation and Validation",
+      "item": [
+        {
+          "name": "Fetch OpenAPI JSON",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/v3/api-docs"
+          }
+        },
+        {
+          "name": "Reject category without a name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Bad request\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/v1/categories"
+          }
+        }
+      ]
+    }
+  ]
+}
