@@ -1,0 +1,81 @@
+server:
+  port: ${SERVER_PORT:8081}
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  paths-to-match: /api/v1/**
+
+spring:
+  config:
+    import:
+      - "optional:file:user-service/mail-local.properties"
+      - "optional:file:./mail-local.properties"
+      - "optional:file:user-service/flyway-local.conf[.properties]"
+      - "optional:file:./flyway-local.conf[.properties]"
+      - optional:file:deployment/infrastructure/.env[.properties]
+      - optional:file:../deployment/infrastructure/.env[.properties]
+  application:
+    name: user-service
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  main:
+    allow-bean-definition-overriding: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:${POSTGRES_PORT:5432}/${POSTGRES_DB:pos_db}}
+    username: ${DB_USERNAME:${POSTGRES_USER:kok}}
+    password: ${DB_PASSWORD:${POSTGRES_PASSWORD:${flyway.password}}}
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:validate}
+    open-in-view: false
+  flyway:
+    enabled: true
+    table: ${USER_FLYWAY_TABLE:flyway_user_history}
+    baseline-on-migrate: true
+    baseline-version: 1
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:true}
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+          starttls:
+            enable: ${MAIL_SMTP_STARTTLS:true}
+            required: ${MAIL_SMTP_STARTTLS_REQUIRED:${MAIL_SMTP_STARTTLS:true}}
+
+app:
+  verification:
+    mail-from: ${MAIL_FROM:${spring.mail.username:}}
+
+management:
+  health:
+    mail:
+      enabled: ${MAIL_HEALTH_ENABLED:false}
+
+file-upload:
+  server-path: ${USER_FILE_UPLOAD_SERVER_PATH:${FILE_UPLOAD_SERVER_PATH:./uploads/user-service}}
+  base-uri: ${USER_FILE_UPLOAD_BASE_URI:${FILE_UPLOAD_BASE_URI:http://localhost:${server.port}/api/v1/users/files}}
+
+security:
+  jwt:
+    issuer: ${JWT_ISSUER:pos-system/user-service}
+    audience: ${JWT_AUDIENCE:pos-system}
+    # Local development fallback only. Set JWT_SECRET_BASE64 to a unique secret
+    # in every deployed environment (for example, generate one with openssl rand -base64 32).
+    secret-base64: ${JWT_SECRET_BASE64:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=}
+    access-token-ttl: ${JWT_ACCESS_TOKEN_TTL:PT15M}
+    refresh-token-ttl: ${JWT_REFRESH_TOKEN_TTL:P30D}
+    clock-skew: ${JWT_CLOCK_SKEW:PT30S}
+  authentication:
+    maximum-failed-attempts: ${AUTH_MAX_FAILED_ATTEMPTS:5}
+    lock-duration: ${AUTH_LOCK_DURATION:PT15M}
