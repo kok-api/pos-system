@@ -9,7 +9,8 @@ x-java-service: &java-service
     postgres:
       condition: service_healthy
   environment: &jpa-service-environment
-    DB_USERNAME: ${POSTGRES_USER:-posuser}
+    DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-pos_db}
+    DB_USERNAME: ${POSTGRES_USER:-kok}
     DB_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and set POSTGRES_PASSWORD}
     JPA_DDL_AUTO: ${JPA_DDL_AUTO:-validate}
     JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=75.0 -XX:InitialRAMPercentage=25.0 -Djava.security.egd=file:/dev/./urandom
@@ -36,8 +37,8 @@ services:
     networks:
       - pos-network
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-pos_user_db}
-      POSTGRES_USER: ${POSTGRES_USER:-posuser}
+      POSTGRES_DB: ${POSTGRES_DB:-pos_db}
+      POSTGRES_USER: ${POSTGRES_USER:-kok}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and set POSTGRES_PASSWORD}
       TZ: UTC
     ports:
@@ -84,7 +85,7 @@ services:
     environment:
       <<: *jpa-service-environment
       SERVER_PORT: 8081
-      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-pos_user_db}
+      USER_FLYWAY_TABLE: ${USER_FLYWAY_TABLE:-flyway_user_history}
       JWT_ISSUER: ${JWT_ISSUER:-pos-system/user-service}
       JWT_AUDIENCE: ${JWT_AUDIENCE:-pos-system}
       JWT_SECRET_BASE64: ${JWT_SECRET_BASE64:?Copy .env.example to .env and set JWT_SECRET_BASE64}
@@ -108,7 +109,6 @@ services:
     environment:
       <<: *jpa-service-environment
       SERVER_PORT: 8082
-      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-pos_user_db}
       CATALOG_FILE_UPLOAD_SERVER_PATH: ${CATALOG_FILE_UPLOAD_SERVER_PATH:-/var/lib/pos/catalog-uploads}
       CATALOG_FILE_UPLOAD_BASE_URI: ${CATALOG_FILE_UPLOAD_BASE_URI:-http://localhost:8080/api/v1/files}
     volumes:
@@ -125,7 +125,6 @@ services:
     environment:
       <<: *jpa-service-environment
       SERVER_PORT: 8083
-      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-pos_user_db}
     ports:
       - "127.0.0.1:${ORDER_SERVICE_PORT:-8083}:8083"
 
@@ -138,7 +137,6 @@ services:
     environment:
       <<: *jpa-service-environment
       SERVER_PORT: 8084
-      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-pos_user_db}
     ports:
       - "127.0.0.1:${INVENTORY_SERVICE_PORT:-8084}:8084"
 
@@ -165,8 +163,8 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: docker
       SERVER_PORT: 8080
-      SPRING_R2DBC_URL: r2dbc:postgresql://postgres:5432/${POSTGRES_DB:-pos_user_db}
-      SPRING_R2DBC_USERNAME: ${POSTGRES_USER:-posuser}
+      SPRING_R2DBC_URL: r2dbc:postgresql://postgres:5432/${POSTGRES_DB:-pos_db}
+      SPRING_R2DBC_USERNAME: ${POSTGRES_USER:-kok}
       SPRING_R2DBC_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and set POSTGRES_PASSWORD}
       USER_SERVICE_URL: http://user-service:8081
       CATALOG_SERVICE_URL: http://catalog-service:8082

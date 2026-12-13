@@ -65,6 +65,7 @@ The full template and descriptions are in `deployment/infrastructure/.env.exampl
 | `GATEWAY_PORT`, `*_SERVICE_PORT`, `POSTGRES_PORT`, `REDIS_PORT`, `PGADMIN_PORT` | Host port overrides |
 | `SPRING_R2DBC_*` | Gateway's connection to PostgreSQL |
 | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | JDBC settings for standalone JPA service runs |
+| `USER_FLYWAY_TABLE` | User-service migration history table. Defaults to `flyway_user_history`. For an existing user-service database whose migrations are recorded in `flyway_schema_history`, keep using that table by setting this variable to `flyway_schema_history`. |
 
 The Compose configuration has health checks for PostgreSQL and each application. The gateway waits for Postgres and all four backend services to report healthy.
 
